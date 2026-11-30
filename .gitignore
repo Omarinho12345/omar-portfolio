@@ -1,0 +1,8 @@
+# keep secrets and local junk out of the public repo
+.DS_Store
+.env
+.env.*
+*.pem
+*.key
+node_modules/
+.vercel/

@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="referrer" content="no-referrer-when-downgrade">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src https://github-contributions-api.jogruber.de https://api.github.com https://github.com; base-uri 'self'; form-action 'none'; frame-ancestors 'none'">
+<title>Omar — Builder / Quant / AI Systems</title>
+<style>
+:root{--ink:#111;--mute:#6c6c6c;--line:#ececea;--paper:#fafaf8;box-sizing:border-box;color-scheme:light}
+*,*::before,*::after{box-sizing:inherit}
+body{margin:0;background:#fff;color:var(--ink);font:16px/1.65 -apple-system,BlinkMacSystemFont,"Inter","Segoe UI",Roboto,Helvetica,Arial,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+main{max-width:720px;margin:0 auto;padding:28px 22px 96px}
+a{color:inherit}
+nav{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px 24px;font-size:14px;color:var(--mute)}
+nav div{display:flex;gap:18px;flex-wrap:wrap}
+nav a{text-decoration:none}
+nav a:hover,nav a.on{color:var(--ink)}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) 260px;gap:28px;align-items:center;margin:64px 0 0}
+h1{font-size:38px;line-height:1.08;letter-spacing:-.04em;margin:0 0 6px;font-weight:680}
+.mail{color:var(--mute);font-size:14px;margin:0 0 18px}
+.mail a{text-decoration:none}.mail a:hover{color:var(--ink)}
+p{margin:0 0 14px;max-width:62ch}
+.lead{color:var(--ink);font-weight:450}
+.hero-orbit{position:relative;width:100%;height:220px;cursor:pointer}
+#orbit{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
+#orbit path{fill:none;stroke:#000;stroke-opacity:.09;stroke-width:1.5;stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 3.2s cubic-bezier(.65,0,.35,1)}
+#orbit.on path{stroke-dashoffset:0}
+.planet{position:absolute;left:0;top:0;width:14px;height:14px;border-radius:50%;background:radial-gradient(circle at 30% 30%,#fff 0 20%,var(--c,#ddd) 21%,var(--c,#ddd));border:1px solid rgba(0,0,0,.1);opacity:0;will-change:transform,opacity;cursor:pointer}
+h2{font-size:16px;font-weight:650;margin:52px 0 6px;letter-spacing:-.01em}
+.sub{color:var(--mute);font-size:14px;margin:0 0 16px}
+.gh-wrap{display:grid;grid-template-columns:76px 1fr;gap:18px;align-items:start}
+.years{display:flex;flex-direction:column;gap:2px;padding-top:2px}
+.years button{all:unset;cursor:pointer;padding:6px 8px 6px 10px;font-size:14px;color:var(--mute);border-left:2px solid transparent}
+.years button:hover{color:var(--ink)}
+.years button.on{color:var(--ink);font-weight:600;border-left-color:var(--ink)}
+.gh-head{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:0 0 14px}
+.gh-user{display:inline-flex;align-items:center;gap:6px;text-decoration:none;font-weight:500}
+.gh-logo{width:18px;height:18px;fill:var(--ink);display:block}
+.mo{position:relative;height:16px;font-size:11px;color:var(--mute);margin-bottom:6px}
+.mo span{position:absolute;top:0;white-space:nowrap}
+.grid{display:grid;grid-template-rows:repeat(7,auto);grid-auto-flow:column;gap:3px}
+.grid i{display:block;aspect-ratio:1;border-radius:2.5px;background:#ebedf0;opacity:0;animation:pop .45s cubic-bezier(.2,.9,.3,1.3) forwards}
+.grid.settled i{opacity:1;animation:none}
+.grid i.pad{visibility:hidden}
+.grid .l1{background:#9be9a8}.grid .l2{background:#40c463}.grid .l3{background:#30a14e}.grid .l4{background:#216e39}
+@keyframes pop{from{opacity:0;transform:scale(.3)}to{opacity:1;transform:none}}
+.tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.tile{all:unset;box-sizing:border-box;position:relative;display:flex;flex-direction:column;justify-content:space-between;gap:14px;padding:18px 18px 16px;border:1px solid var(--line);border-radius:14px;background:#fff;cursor:pointer;transition:transform .35s cubic-bezier(.2,.8,.2,1),border-color .25s,box-shadow .35s,background-color .25s,visibility 0s}
+.tile:hover{transform:translateY(-4px);border-color:#d4d4ce;background:var(--paper);box-shadow:0 18px 34px -22px rgba(0,0,0,.22)}
+.tile:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.tile.gone{visibility:hidden}
+.tile-top{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.tile-swatch{width:10px;height:10px;border-radius:50%;background:var(--c);border:1px solid rgba(0,0,0,.1)}
+.tile-meta{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--mute)}
+.tile-title{font-size:16px;font-weight:620;letter-spacing:-.02em;line-height:1.25;margin:0 0 4px}
+.tile-desc{font-size:13.5px;color:var(--mute);line-height:1.45;margin:0}
+.scrim{position:fixed;inset:0;z-index:50;background:rgba(255,255,255,.62);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);opacity:0;pointer-events:none;transition:opacity .4s}
+.scrim.on{opacity:1;pointer-events:auto}
+.win{position:fixed;z-index:60;display:none;flex-direction:column;background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden;box-shadow:0 50px 90px -34px rgba(0,0,0,.4)}
+.win.open{display:flex}
+.bar{display:flex;align-items:center;gap:8px;padding:12px 14px;border-bottom:1px solid var(--line);font-size:13px;color:var(--mute);background:#fcfcfb}
+.bar em{flex:1;text-align:center;font-style:normal;margin-right:40px}
+.dot{width:12px;height:12px;border:0;padding:0;border-radius:50%;cursor:pointer}
+.body{flex:1;min-height:0;overflow:auto;padding:22px}
+.body h3{margin:0;font-size:24px;letter-spacing:-.02em}
+.intro{color:var(--mute);font-size:14px;margin:6px 0 18px}
+.row{display:block;width:100%;text-align:left;background:none;border:0;border-top:1px solid var(--line);padding:14px 0;cursor:pointer;font:inherit}
+.row:last-child{border-bottom:1px solid var(--line)}
+.row-top{display:flex;align-items:center;gap:14px}
+.pc{width:44px;height:44px;flex:none;border-radius:10px;border:1px solid rgba(0,0,0,.07);background:radial-gradient(circle at 30% 30%,#fff 0 18%,transparent 19%),linear-gradient(135deg,var(--c),#fff)}
+.rt{flex:1;min-width:0}
+.rt-head{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.rt b{font-size:15px;font-weight:600}
+.badge{font-size:11px;font-weight:550;padding:1px 7px;border-radius:999px;border:1px solid var(--line);color:#555;background:var(--paper)}
+.badge.merged{border-color:#bfe3c6;background:#f2fbf4;color:#1b632d}
+.badge.private{border-style:dashed;color:#8a6d2b;background:#fdfaf2}
+.rt .meta{display:block;font-size:13px;color:var(--mute);margin-top:2px}
+.plus{position:relative;width:12px;height:12px;flex:none}
+.plus::before,.plus::after{content:"";position:absolute;left:50%;top:50%;background:var(--ink);transform:translate(-50%,-50%)}
+.plus::before{width:12px;height:1.5px}
+.plus::after{width:1.5px;height:12px;transition:transform .35s}
+.row.open .plus::after{transform:translate(-50%,-50%) rotate(90deg)}
+.det{display:grid;grid-template-rows:0fr;transition:grid-template-rows .4s cubic-bezier(.2,.8,.2,1)}
+.row.open .det{grid-template-rows:1fr}
+.det>div{overflow:hidden}
+.det p{margin:10px 0 0 58px;font-size:14px;color:#444;line-height:1.55}
+.det .tags{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 0 58px}
+.det .tags span{font-size:11.5px;color:var(--mute);background:#f4f4f1;padding:2px 8px;border-radius:6px}
+.det .ext{display:inline-block;margin:10px 0 0 58px;font-size:12.5px;font-weight:550;color:var(--ink);text-decoration:none;border-bottom:1px solid rgba(0,0,0,.28)}
+.note{font-size:12px;color:var(--mute);margin-top:18px}
+@media(max-width:640px){.hero{grid-template-columns:1fr;margin-top:44px;gap:20px}.hero-orbit{max-width:290px;height:200px;margin:0 auto}.tiles{grid-template-columns:1fr}}
+@media(max-width:480px){h1{font-size:32px}.gh-wrap{grid-template-columns:1fr}.years{flex-direction:row;flex-wrap:wrap}.years button{border-left:0;border-bottom:2px solid transparent}.years button.on{border-bottom-color:var(--ink)}.det p,.det .tags,.det .ext{margin-left:0}}
+@media(prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;animation-delay:0s!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<main id="top">
+  <nav>
+    <div><a class="on" href="#top">Home</a><a href="#github">GitHub</a><a href="#work">Work</a><a href="mailto:omarottelli720@gmail.com">Contact</a></div>
+    <div><a href="https://github.com/Omarinho12345" target="_blank" rel="noopener">GitHub</a></div>
+  </nav>
+
+  <header class="hero">
+    <div class="hero-copy">
+      <h1>Omar</h1>
+      <p class="mail"><a href="mailto:omarottelli720@gmail.com">omarottelli720[at]gmail.com</a></p>
+      <p class="lead">I orchestrate AI systems and build hard-tech infrastructure — cybersecurity, autonomous agent pipelines, browser reversing, quantitative research, and real-time WebRTC apps.</p>
+      <p>Background in cybersecurity engineering, IT help desk, graphic design, and social media. Boilerplate coding is solved — the real leverage is prompting, verification, and building harder systems, alongside open-source contributions including Hugging Face <code>transformers</code>.</p>
+    </div>
+    <div class="hero-orbit" id="stage" aria-label="Interactive orbit" title="Click to replay orbit">
+      <svg id="orbit"><path pathLength="1"/></svg>
+      <span class="planet" style="--c:#ddd"></span><span class="planet" style="--c:#bbb"></span><span class="planet" style="--c:#ccc"></span><span class="planet" style="--c:#aaa"></span>
+    </div>
+  </header>
+
+  <h2 id="github">GitHub</h2>
+  <div class="gh-wrap">
+    <div class="years" id="years" role="group" aria-label="Contribution year"></div>
+    <div>
+      <p class="gh-head sub">
+        <a class="gh-user" href="https://github.com/Omarinho12345" target="_blank" rel="noopener" aria-label="Open Omarinho12345 on GitHub">
+          <svg class="gh-logo" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
+          <span>Omarinho12345</span>
+        </a>
+        <span id="n"></span>
+      </p>
+      <div class="mo" id="mo"></div>
+      <div class="grid" id="grid"></div>
+      <p class="note">Live from the public GitHub API. If offline, the graph is hidden rather than faked.</p>
+    </div>
+  </div>
+
+  <h2 id="work">Projects &amp; Experience</h2>
+  <p class="sub">Pick a category to pop open the projects and systems inside. Private work is shown by request — no links to private repos.</p>
+  <div class="tiles" id="tiles"></div>
+  <p class="note">Public code is linked only where a public repository or merged PR exists. Everything else is honest "private — request access". No screenshots, tokens, cookies, or internal paths live in this page.</p>
+</main>
+
+<div class="scrim" id="s"></div>
+<div class="win" id="w" role="dialog" aria-modal="true" aria-labelledby="wh">
+  <div class="bar">
+    <button class="dot" id="x" style="background:#ff5f57" aria-label="Close"></button>
+    <button class="dot" id="y" style="background:#febc2e" aria-label="Close"></button>
+    <button class="dot" id="z" style="background:#28c840" aria-label="Enlarge"></button>
+    <em id="wt"></em>
+  </div>
+  <div class="body">
+    <h3 id="wh"></h3>
+    <p class="intro" id="wd"></p>
+    <div id="list"></div>
+  </div>
+</div>
+
+<script>
+/* ================= PUBLIC-SAFE CONFIG =================
+   Only public URLs belong here. Private projects use url:null
+   and render as "Private — request access". Never add tokens,
+   cookies, local paths, or personal emails of third parties. */
+const PROFILE = {
+  github: "Omarinho12345",
+  email: "omarottelli720@gmail.com",
+  // safe public links (repos/PRs that are actually public)
+  links: {
+    transformers: "https://github.com/huggingface/transformers/pulls?q=is%3Apr+author%3AOmarinho12345",
+    lucebox: "https://github.com/Luce-Org/lucebox/pulls?q=is%3Apr+author%3AOmarinho12345",
+    poetryCore: "https://github.com/Omarinho12345",
+    autogpt: "https://github.com/Omarinho12345",
+    tradingAgents: "https://github.com/Omarinho12345"
+  }
+};
+const $=id=>document.getElementById(id);
+
+/* ---------- Orbit (CSS planets, no images = no leaked screenshots) ---------- */
+(() => {
+  const path = document.querySelector('#orbit path');
+  const stage = $('stage');
+  const svg = $('orbit');
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  path.setAttribute('d', `M ${stage.clientWidth*0.15} ${stage.clientHeight*0.5} Q ${stage.clientWidth*0.5} ${stage.clientHeight*0.15} ${stage.clientWidth*0.85} ${stage.clientHeight*0.55} T ${stage.clientWidth*0.5} ${stage.clientHeight*0.9} ${stage.clientWidth*0.15} ${stage.clientHeight*0.5}`);
+  const dots = [...document.querySelectorAll('.planet')];
+  let t0 = performance.now();
+  function play(){ t0 = performance.now(); svg.classList.remove('on'); void svg.getBoundingClientRect(); requestAnimationFrame(()=>svg.classList.add('on')); }
+  function frame(now){
+    const t = ((now - t0)/1000) % 14;
+    const k = Math.min(1, t/2.5);
+    dots.forEach((d,i)=>{
+      const u = (t/14 + i/4) % 1;
+      const x = stage.clientWidth*(0.15+0.7*u);
+      const y = stage.clientHeight*(0.5 - 0.35*Math.sin(u*Math.PI*2));
+      d.style.opacity = k;
+      d.style.transform = `translate(${x}px,${y}px)`;
+    });
+    requestAnimationFrame(frame);
+  }
+  stage.addEventListener('click', play);
+  play();
+  if(!reduce) requestAnimationFrame(frame);
+})();
+
+/* ---------- Project data (sanitized, honest ownership) ---------- */
+const CATS=[
+ {
+  n:'AI Systems & Agents',c:'#e8e3fb',
+  s:'Multi-agent orchestration, custom MCP servers, autonomous OSS tooling.',
+  d:'Orchestration harnesses, custom Model Context Protocol servers, and autonomous developer pipelines.',
+  p:[
+   {t:'OpenSource Contributor Bot',y:2026,tag:'Private repo',private:true,d:'Autonomous Hermes-harness runner on a daily schedule: deterministic GitHub API scouting and isolated fork-branch-test-PR workers opening upstream pull requests without direct pushes (35 PRs produced).',tags:['Hermes','Python','GitHub API','Cron']},
+   {t:'Multi-Agent Orchestration Stack',y:2026,tag:'Workflow',d:'Coordinating Hermes, Claude Code, Codex, and OpenCode across 100+ operational skills and 10+ live MCP servers (GitHub, Vercel, Supabase, Figma, Blender, Chrome).',tags:['Hermes','Claude Code','Codex','OpenCode','MCP']},
+   {t:'discord-mcp-full',y:2026,tag:'Private repo',private:true,d:'Full TypeScript Model Context Protocol server exposing Discord channels, roles, moderation, threads, and embeds to agent harnesses.',tags:['TypeScript','MCP','Discord API']}
+  ]
+ },
+ {
+  n:'Open Source',c:'#dff2e5',
+  s:'Merged fixes and active PRs in Hugging Face, Lucebox, and Python tooling.',
+  d:'Verified open-source pull requests across AI frameworks, local inference engines, and developer tooling.',
+  p:[
+   {t:'huggingface/transformers',y:2026,tag:'Merged PR',merged:true,url:PROFILE.links.transformers,d:'Cut 1–3s off import latency via lazy packages_distributions lookup (merged), plus fixes for cache position_ids reset (#49745) and Mask2Former input_projections ModuleList registration (#49698).',tags:['Python','PyTorch','Performance']},
+   {t:'Luce-Org/lucebox',y:2026,tag:'Merged PR',merged:true,url:PROFILE.links.lucebox,d:'Merged fix comparing GSM benchmark answers in the local AI inference harness without floating-point precision loss.',tags:['AI Inference','Evaluation']},
+   {t:'poetry-core, browser-debugger-cli & more',y:2026,tag:'Merged PRs',merged:true,url:PROFILE.links.poetryCore,d:'Merged PRs across python-poetry/poetry-core, szymdzum/browser-debugger-cli, headroomlabs-ai/headroom, and google_workspace_mcp.',tags:['Python','CDP','CLI']},
+   {t:'attrs, tenacity, boltons, graphify',y:2026,tag:'Open PRs',d:'Active upstream pull requests fixing typing in python-attrs/attrs, positional wait_chain calls in jd/tenacity, dictutils kwargs in boltons, and AsciiDoc extraction in Graphify.',tags:['Python','Typing','AST']}
+  ]
+ },
+ {
+  n:'Cybersecurity & Reversing',c:'#fae4e4',
+  s:'Security coding, prompt-injection labs, CDP reversing, SMTP probing.',
+  d:'Hands-on security engineering, protocol verification, and Chrome DevTools Protocol automation.',
+  p:[
+   {t:'Hermes Bridge (Chrome CDP)',y:2026,tag:'Private repo',private:true,d:'Local Chrome automation bridge (Python agent + localhost server + service worker) driving logged-in Chrome over CDP with human-motion gestures, small-batch evals, and quarantine recovery.',tags:['CDP','Chrome Extension','Python','JS']},
+   {t:'Prompt-Injection & Security Lab',y:2026,tag:'Own Lab',d:'Applied security coding and adversarial testing probing prompt-injection boundaries, WebSocket session behavior, and defensive checks.',tags:['Security Coding','Prompt Injection','Python']},
+   {t:'Port 25 SMTP & DoH Verifier',y:2026,tag:'Private repo',private:true,d:'Raw protocol email verifier using Cloudflare DoH MX resolution, STARTTLS, MAIL FROM/RCPT TO probing, catch-all checks, and ISP IP reputation diagnostics.',tags:['DoH','SMTP','STARTTLS','Networking']}
+  ]
+ },
+ {
+  n:'Quant & Markets',c:'#e3edf9',
+  s:'Falsification-first FX research, Pine Script strategies, market backtests.',
+  d:'Quantitative trading research built around lookahead probes, transaction-cost realism, and honest evaluation.',
+  p:[
+   {t:'EUR/USD Quant Research Engine',y:2026,tag:'Flagship',private:true,d:'Three-phase 1h/4h reversion engine: 14,787 1h bars, 9-year Bitstamp–Yahoo splice (13,663 4h bars), backward merge_asof macro stamps, notional vs equal-weight audits, and $100k prop-firm DD simulation. Verdict: no significant net edge after costs — published honestly.',tags:['Python','Pandas','Microstructure','Audit']},
+   {t:'QuantIndicator Archive',y:2025,tag:'Archive',private:true,d:'43-version Pine Script strategy archive (v1–v43) exploring multi-regime trend and signal logic on TradingView.',tags:['Pine Script','TradingView']},
+   {t:'BTC 1h & memeQUANT Lab',y:2025,tag:'Experiment',private:true,d:'Early multi-timeframe BTC 1h commission-modeled backtest and token pattern snapshot/outcome scanner.',tags:['Python','Pandas','Backtesting']}
+  ]
+ },
+ {
+  n:'Products & Apps',c:'#f3e8fa',
+  s:'Real-time WebRTC video platforms, Rust/Tauri desktop tools, and web apps.',
+  d:'End-to-end applications shipped across web, real-time media, and native desktop.',
+  p:[
+   {t:'Clipars (WebRTC + Geo-Ref)',y:2026,tag:'Flagship',private:true,d:'Real-time WebRTC peer video/chat engine (single-file), React/TypeScript/Vite/Supabase web platform, and Next.js geo-ref architecture.',tags:['WebRTC','TypeScript','React','Next.js','Supabase']},
+   {t:'AutoShorts',y:2026,tag:'Private repo',private:true,d:'Local-first desktop app converting long video/audio into 9:16 vertical clips with AI viral-moment ranking, Deepgram transcription, and FFmpeg portrait auto-cropping.',tags:['Tauri 2','Rust','React','SQLite','FFmpeg']},
+   {t:'Workflow Tracker + Stdio MCP',y:2026,tag:'Private repo',private:true,d:'Collaborative Next.js + Supabase SSR + Zod + Playwright web app paired with a custom 15-tool stdio JSON-RPC MCP server for agent-driven pipeline updates.',tags:['Next.js','TypeScript','Supabase','MCP','Playwright']}
+  ]
+ },
+ {
+  n:'Data, Ops & Design',c:'#fbf0df',
+  s:'Local DuckDB pipelines, IT help desk, graphic design, 3D, social media.',
+  d:'Practical systems ops, data pipelines, visual design, and real-world support experience.',
+  p:[
+   {t:'Play Intel (DuckDB Pipeline)',y:2026,tag:'Private repo',private:true,d:'Zero-API-cost Google Play market-intelligence pipeline collecting charts, rating histograms, and install bands into a local DuckDB warehouse.',tags:['Node.js','Python','DuckDB']},
+   {t:'IT Help Desk & Hardware Diagnostics',y:2025,tag:'Experience',d:'Frontline help-desk experience resolving hardware, OS, networking, and workstation issues under real user constraints.',tags:['Help Desk','Networking','Windows/Linux']},
+   {t:'Graphic Design & Social Media Ops',y:2025,tag:'Experience',d:'Visual / brand design and social-media management — clean assets, layouts, and content distribution.',tags:['Graphic Design','Social Media','Visual Systems']},
+   {t:'Blender 3D Character Pipeline',y:2026,tag:'Own Build',d:'Scripted Blender animation and multi-format export pipeline (render script, FBX/OBJ, MP4/WebM renders).',tags:['Blender','Python','3D']}
+  ]
+ }
+];
+
+/* Build tiles */
+CATS.forEach(cat=>{
+  const b=document.createElement('button');
+  b.className='tile';
+  b.style.setProperty('--c',cat.c);
+  b.innerHTML=`
+    <div class="tile-top">
+      <span class="tile-swatch" aria-hidden="true"></span>
+      <span class="tile-meta"><span>${cat.p.length} ${cat.p.length===1?'entry':'entries'}</span><span aria-hidden="true">↗</span></span>
+    </div>
+    <div>
+      <h3 class="tile-title">${cat.n}</h3>
+      <p class="tile-desc">${cat.s}</p>
+    </div>`;
+  b.setAttribute('aria-label',`${cat.n}, ${cat.p.length} entries`);
+  b.onclick=()=>open(b,cat);
+  $('tiles').append(b);
+});
+
+/* ---------- Live GitHub contribution graph (public API only) ---------- */
+const GH_USER=PROFILE.github;
+const GH_API=`https://github-contributions-api.jogruber.de/v4/${GH_USER}`;
+const MONTHS=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+let ghTotals={};
+let ghDays=new Map();
+let activeYear=new Date().getFullYear();
+let lastSignature='';
+let lastFetchedAt=0;
+const toIso=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+const makeSig=(totals,days)=>JSON.stringify([totals,[...days.entries()].sort((a,b)=>a[0]<b[0]?-1:1)]);
+
+function renderYears(){
+  const years=Object.keys(ghTotals).map(Number).filter(Boolean).sort((a,b)=>b-a);
+  if(!years.length){
+    $('years').innerHTML='';
+    return;
+  }
+  if(!years.includes(activeYear))activeYear=years[0];
+  const wrap=$('years');
+  wrap.innerHTML='';
+  years.forEach(y=>{
+    const b=document.createElement('button');
+    b.textContent=y;
+    const on=y===activeYear;
+    b.setAttribute('aria-pressed',on?'true':'false');
+    if(on)b.classList.add('on');
+    b.onclick=()=>{
+      if(activeYear===y)return;
+      activeYear=y;
+      document.querySelectorAll('#years button').forEach(x=>{x.classList.remove('on');x.setAttribute('aria-pressed','false')});
+      b.classList.add('on');b.setAttribute('aria-pressed','true');
+      drawGraph(y,true);
+    };
+    wrap.append(b);
+  });
+}
+function drawGraph(year,animate=true){
+  const today=new Date();today.setHours(0,0,0,0);
+  const first=new Date(year,0,1);
+  const last=year===today.getFullYear()?today:new Date(year,11,31);
+  const start=new Date(first);start.setDate(first.getDate()-first.getDay());
+  const days=Math.round((last-start)/864e5)+1;
+  const cols=Math.ceil(days/7);
+  const g=$('grid'),mo=$('mo');
+  g.classList.toggle('settled',!animate);
+  g.innerHTML='';mo.innerHTML='';
+  g.style.gridTemplateColumns=`repeat(${cols},minmax(0,1fr))`;
+  let total=0;
+  for(let i=0;i<days;i++){
+    const d=new Date(start);d.setDate(start.getDate()+i);
+    const col=Math.floor(i/7);
+    const e=document.createElement('i');
+    if(d<first||d>last){
+      e.className='pad';
+    }else{
+      const entry=ghDays.get(toIso(d))||{count:0,level:0};
+      const c=entry.count||0,lv=entry.level||0;
+      total+=c;
+      e.className=lv?'l'+lv:'';
+      e.title=`${c} contribution${c===1?'':'s'} on ${MONTHS[d.getMonth()]} ${d.getDate()}, ${year}`;
+      if(d.getDate()===1){
+        const m=document.createElement('span');
+        m.textContent=MONTHS[d.getMonth()];
+        m.style.left=(col/cols*100)+'%';
+        mo.append(m);
+      }
+    }
+    if(animate)e.style.animationDelay=col*8+'ms';
+    g.append(e);
+  }
+  const shownTotal=typeof ghTotals[year]==='number'?ghTotals[year]:total;
+  $('n').textContent=shownTotal?`${shownTotal.toLocaleString('en-US')} contribution${shownTotal===1?'':'s'} in ${year}`:'No contributions shown (offline or API unavailable)';
+}
+async function syncGitHub(force=false){
+  if(!force&&Date.now()-lastFetchedAt<60000)return;
+  try{
+    const res=await fetch(GH_API,{cache:'no-store'});
+    if(!res.ok)return;
+    const data=await res.json();
+    if(!data||!Array.isArray(data.contributions))return;
+    lastFetchedAt=Date.now();
+    const nextMap=new Map();
+    data.contributions.forEach(item=>{ if(item.count>0||item.level>0)nextMap.set(item.date,{count:item.count,level:item.level}); });
+    const sig=makeSig(data.total||{},nextMap);
+    const changed=sig!==lastSignature;
+    lastSignature=sig;
+    ghTotals=data.total||{};
+    ghDays=nextMap;
+    if(changed){ renderYears(); drawGraph(activeYear,false); }
+  }catch(_){ /* keep fallback totals */ }
+}
+renderYears();
+drawGraph(activeYear,true);
+syncGitHub(true);
+setInterval(()=>syncGitHub(false),300000);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)syncGitHub(false)});
+
+/* ---------- Pop-out window ---------- */
+const win=$('w'),scrim=$('s');
+let cur=null,big=false;
+const place=(l,t,w,h)=>Object.assign(win.style,{left:l+'px',top:t+'px',width:w+'px',height:h+'px'});
+const home=()=>{const W=Math.min(640,innerWidth-32),H=Math.min(580,innerHeight-96);place((innerWidth-W)/2,Math.max(16,(innerHeight-H)/2),W,H);};
+function open(el,cat){
+  if(cur)return;
+  cur=el;big=false;
+  $('wt').textContent=cat.n.toLowerCase();
+  $('wh').textContent=cat.n;
+  $('wd').textContent=cat.d;
+  const list=$('list');list.innerHTML='';
+  cat.p.forEach(p=>{
+    const r=document.createElement('button');
+    r.className='row';
+    r.style.setProperty('--c',cat.c);
+    const badge=p.tag?`<span class="badge${p.merged?' merged':''}${p.private?' private':''}">${p.tag}</span>`:'';
+    const tags=(p.tags||[]).map(t=>`<span>${t}</span>`).join('');
+    const ext=p.url?`<a class="ext" href="${p.url}" target="_blank" rel="noopener" onclick="event.stopPropagation()">View on GitHub ↗</a>`:(p.private?`<span class="ext" style="border-bottom:0;color:#8a6d2b">Private — request access</span>`:'');
+    r.innerHTML=`<span class="row-top" style="display:flex;align-items:center;gap:14px"><span class="pc" style="display:block"></span><span class="rt"><span class="rt-head"><b>${p.t}</b>${badge}</span><span class="meta">${p.y}</span></span><span class="plus"></span></span><span class="det" style="display:grid"><span style="display:block;overflow:hidden"><p>${p.d}</p>${tags?`<span class="tags">${tags}</span>`:''}${ext}</span></span>`;
+    r.onclick=()=>r.classList.toggle('open');
+    list.append(r);
+  });
+  win.classList.add('open');
+  home();
+  win.style.opacity='0';
+  win.offsetWidth;
+  win.style.transition='opacity .2s';
+  win.style.opacity='1';
+  el.classList.add('gone');
+  scrim.classList.add('on');
+}
+function close(){
+  if(!cur)return;
+  win.classList.remove('open');
+  scrim.classList.remove('on');
+  cur.classList.remove('gone');
+  cur.focus({preventScroll:true});
+  cur=null;
+}
+$('x').onclick=$('y').onclick=close;
+scrim.onclick=close;
+addEventListener('keydown',e=>{if(e.key==='Escape')close()});
+$('z').onclick=()=>{big=!big;big?place(innerWidth*.04,innerHeight*.04,innerWidth*.92,innerHeight*.92):home();};
+addEventListener('resize',()=>{if(cur&&!big)home()});
+
+/* Drag */
+let drag=null;const bar=document.querySelector('.bar');
+bar.onpointerdown=e=>{
+  if(e.target.closest('.dot'))return;
+  const r=win.getBoundingClientRect();
+  drag={x:e.clientX-r.left,y:e.clientY-r.top};
+  bar.setPointerCapture(e.pointerId);
+};
+bar.onpointermove=e=>{
+  if(!drag)return;
+  win.style.left=Math.min(innerWidth-90,Math.max(90-win.offsetWidth,e.clientX-drag.x))+'px';
+  win.style.top=Math.min(innerHeight-44,Math.max(0,e.clientY-drag.y))+'px';
+};
+bar.onpointerup=bar.onpointercancel=()=>{drag=null;};
+</script>
+</body>
+</html>
