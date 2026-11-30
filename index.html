@@ -134,7 +134,7 @@ h2{font-size:16px;font-weight:650;margin:52px 0 6px;letter-spacing:-.01em}
   <h2 id="work">Projects &amp; Experience</h2>
   <p class="sub">Pick a category to pop open the projects and systems inside. Private work is shown by request — no links to private repos.</p>
   <div class="tiles" id="tiles"></div>
-  <p class="note">Public code is linked only where a public repository or merged PR exists. Everything else is honest "private — request access". No screenshots, tokens, cookies, or internal paths live in this page.</p>
+  <p class="note">Every project with code links to its public GitHub repo. Experience without code (help desk, design) stays as-is.</p>
 </main>
 
 <div class="scrim" id="s"></div>
@@ -205,9 +205,9 @@ const CATS=[
   s:'Multi-agent orchestration, custom MCP servers, autonomous OSS tooling.',
   d:'Orchestration harnesses, custom Model Context Protocol servers, and autonomous developer pipelines.',
   p:[
-   {t:'OpenSource Contributor Bot',y:2026,tag:'Private repo',private:true,d:'Autonomous Hermes-harness runner on a daily schedule: deterministic GitHub API scouting and isolated fork-branch-test-PR workers opening upstream pull requests without direct pushes (35 PRs produced).',tags:['Hermes','Python','GitHub API','Cron']},
+   {t:'OpenSource Contributor Bot',y:2026,tag:'Own Build',url:'https://github.com/Omarinho12345/opensource-contributor-bot',d:'Autonomous Hermes-harness runner on a daily schedule: deterministic GitHub API scouting and isolated fork-branch-test-PR workers opening upstream pull requests without direct pushes (35 PRs produced).',tags:['Hermes','Python','GitHub API','Cron']},
    {t:'Multi-Agent Orchestration Stack',y:2026,tag:'Workflow',d:'Coordinating Hermes, Claude Code, Codex, and OpenCode across 100+ operational skills and 10+ live MCP servers (GitHub, Vercel, Supabase, Figma, Blender, Chrome).',tags:['Hermes','Claude Code','Codex','OpenCode','MCP']},
-   {t:'discord-mcp-full',y:2026,tag:'Private repo',private:true,d:'Full TypeScript Model Context Protocol server exposing Discord channels, roles, moderation, threads, and embeds to agent harnesses.',tags:['TypeScript','MCP','Discord API']}
+   {t:'discord-mcp-full',y:2026,tag:'Own Build',url:'https://github.com/Omarinho12345/discord-mcp-full',d:'Full TypeScript Model Context Protocol server exposing Discord channels, roles, moderation, threads, and embeds to agent harnesses.',tags:['TypeScript','MCP','Discord API']}
   ]
  },
  {
@@ -226,9 +226,9 @@ const CATS=[
   s:'Security coding, prompt-injection labs, CDP reversing, SMTP probing.',
   d:'Hands-on security engineering, protocol verification, and Chrome DevTools Protocol automation.',
   p:[
-   {t:'Hermes Bridge (Chrome CDP)',y:2026,tag:'Private repo',private:true,d:'Local Chrome automation bridge (Python agent + localhost server + service worker) driving logged-in Chrome over CDP with human-motion gestures, small-batch evals, and quarantine recovery.',tags:['CDP','Chrome Extension','Python','JS']},
-   {t:'Prompt-Injection & Security Lab',y:2026,tag:'Own Lab',d:'Applied security coding and adversarial testing probing prompt-injection boundaries, WebSocket session behavior, and defensive checks.',tags:['Security Coding','Prompt Injection','Python']},
-   {t:'Port 25 SMTP & DoH Verifier',y:2026,tag:'Private repo',private:true,d:'Raw protocol email verifier using Cloudflare DoH MX resolution, STARTTLS, MAIL FROM/RCPT TO probing, catch-all checks, and ISP IP reputation diagnostics.',tags:['DoH','SMTP','STARTTLS','Networking']}
+   {t:'Hermes Bridge (Chrome CDP)',y:2026,tag:'Own Build',url:'https://github.com/Omarinho12345/hermes-bridge',d:'Local Chrome automation bridge (Python agent + localhost server + service worker) driving logged-in Chrome over CDP with human-motion gestures, small-batch evals, and quarantine recovery.',tags:['CDP','Chrome Extension','Python','JS']},
+   {t:'Prompt-Injection & Security Lab',y:2026,tag:'Own Lab',url:'https://github.com/Omarinho12345/prompt-injection-lab',d:'Applied security coding and adversarial testing probing prompt-injection boundaries, WebSocket session behavior, and defensive checks.',tags:['Security Coding','Prompt Injection','Python']},
+   {t:'Port 25 SMTP & DoH Verifier',y:2026,tag:'Own Build',url:'https://github.com/Omarinho12345/smtp-doh-verifier',d:'Raw protocol email verifier using Cloudflare DoH MX resolution, STARTTLS, MAIL FROM/RCPT TO probing, catch-all checks, and ISP IP reputation diagnostics.',tags:['DoH','SMTP','STARTTLS','Networking']}
   ]
  },
  {
@@ -236,9 +236,9 @@ const CATS=[
   s:'Falsification-first FX research, Pine Script strategies, market backtests.',
   d:'Quantitative trading research built around lookahead probes, transaction-cost realism, and honest evaluation.',
   p:[
-   {t:'EUR/USD Quant Research Engine',y:2026,tag:'Flagship',private:true,d:'Three-phase 1h/4h reversion engine: 14,787 1h bars, 9-year Bitstamp–Yahoo splice (13,663 4h bars), backward merge_asof macro stamps, notional vs equal-weight audits, and $100k prop-firm DD simulation. Verdict: no significant net edge after costs — published honestly.',tags:['Python','Pandas','Microstructure','Audit']},
-   {t:'QuantIndicator Archive',y:2025,tag:'Archive',private:true,d:'43-version Pine Script strategy archive (v1–v43) exploring multi-regime trend and signal logic on TradingView.',tags:['Pine Script','TradingView']},
-   {t:'BTC 1h & memeQUANT Lab',y:2025,tag:'Experiment',private:true,d:'Early multi-timeframe BTC 1h commission-modeled backtest and token pattern snapshot/outcome scanner.',tags:['Python','Pandas','Backtesting']}
+   {t:'EUR/USD Quant Research Engine',y:2026,tag:'Flagship',url:'https://github.com/Omarinho12345/eurusd-quant-engine',d:'Three-phase 1h/4h reversion engine: 14,787 1h bars, 9-year Bitstamp–Yahoo splice (13,663 4h bars), backward merge_asof macro stamps, notional vs equal-weight audits, and $100k prop-firm DD simulation. Verdict: no significant net edge after costs — published honestly.',tags:['Python','Pandas','Microstructure','Audit']},
+   {t:'QuantIndicator Archive',y:2025,tag:'Archive',url:'https://github.com/Omarinho12345/quantindicator-archive',d:'43-version Pine Script strategy archive (v1–v43) exploring multi-regime trend and signal logic on TradingView.',tags:['Pine Script','TradingView']},
+   {t:'BTC 1h & memeQUANT Lab',y:2025,tag:'Experiment',url:'https://github.com/Omarinho12345/btc-memequant-lab',d:'Early multi-timeframe BTC 1h commission-modeled backtest and token pattern snapshot/outcome scanner.',tags:['Python','Pandas','Backtesting']}
   ]
  },
  {
@@ -246,9 +246,9 @@ const CATS=[
   s:'Real-time WebRTC video platforms, Rust/Tauri desktop tools, and web apps.',
   d:'End-to-end applications shipped across web, real-time media, and native desktop.',
   p:[
-   {t:'Clipars (WebRTC + Geo-Ref)',y:2026,tag:'Flagship',private:true,d:'Real-time WebRTC peer video/chat engine (single-file), React/TypeScript/Vite/Supabase web platform, and Next.js geo-ref architecture.',tags:['WebRTC','TypeScript','React','Next.js','Supabase']},
-   {t:'AutoShorts',y:2026,tag:'Private repo',private:true,d:'Local-first desktop app converting long video/audio into 9:16 vertical clips with AI viral-moment ranking, Deepgram transcription, and FFmpeg portrait auto-cropping.',tags:['Tauri 2','Rust','React','SQLite','FFmpeg']},
-   {t:'Workflow Tracker + Stdio MCP',y:2026,tag:'Private repo',private:true,d:'Collaborative Next.js + Supabase SSR + Zod + Playwright web app paired with a custom 15-tool stdio JSON-RPC MCP server for agent-driven pipeline updates.',tags:['Next.js','TypeScript','Supabase','MCP','Playwright']}
+   {t:'Clipars (WebRTC + Geo-Ref)',y:2026,tag:'Flagship',url:'https://github.com/Omarinho12345/clipars',d:'Real-time WebRTC peer video/chat engine (single-file), React/TypeScript/Vite/Supabase web platform, and Next.js geo-ref architecture.',tags:['WebRTC','TypeScript','React','Next.js','Supabase']},
+   {t:'AutoShorts',y:2026,tag:'Own Build',url:'https://github.com/Omarinho12345/autoshorts',d:'Fork of JayWebtech/AutoShorts with backported blur-fill portrait cropping, ASS subtitles, SFX, and FFmpeg loudnorm pipeline. Local-first desktop app converting long video/audio into 9:16 vertical clips with AI viral-moment ranking and Deepgram transcription.',tags:['Tauri 2','Rust','React','SQLite','FFmpeg']},
+   {t:'Workflow Tracker + Stdio MCP',y:2026,tag:'Own Build',url:'https://github.com/Omarinho12345/internship-tracker',d:'Collaborative Next.js + Supabase SSR + Zod + Playwright web app paired with a custom 15-tool stdio JSON-RPC MCP server for agent-driven pipeline updates.',tags:['Next.js','TypeScript','Supabase','MCP','Playwright']}
   ]
  },
  {
@@ -256,10 +256,10 @@ const CATS=[
   s:'Local DuckDB pipelines, IT help desk, graphic design, 3D, social media.',
   d:'Practical systems ops, data pipelines, visual design, and real-world support experience.',
   p:[
-   {t:'Play Intel (DuckDB Pipeline)',y:2026,tag:'Private repo',private:true,d:'Zero-API-cost Google Play market-intelligence pipeline collecting charts, rating histograms, and install bands into a local DuckDB warehouse.',tags:['Node.js','Python','DuckDB']},
+   {t:'Play Intel (DuckDB Pipeline)',y:2026,tag:'Own Build',url:'https://github.com/Omarinho12345/play-intel',d:'Zero-API-cost Google Play market-intelligence pipeline collecting charts, rating histograms, and install bands into a local DuckDB warehouse.',tags:['Node.js','Python','DuckDB']},
    {t:'IT Help Desk & Hardware Diagnostics',y:2025,tag:'Experience',d:'Frontline help-desk experience resolving hardware, OS, networking, and workstation issues under real user constraints.',tags:['Help Desk','Networking','Windows/Linux']},
    {t:'Graphic Design & Social Media Ops',y:2025,tag:'Experience',d:'Visual / brand design and social-media management — clean assets, layouts, and content distribution.',tags:['Graphic Design','Social Media','Visual Systems']},
-   {t:'Blender 3D Character Pipeline',y:2026,tag:'Own Build',d:'Scripted Blender animation and multi-format export pipeline (render script, FBX/OBJ, MP4/WebM renders).',tags:['Blender','Python','3D']}
+   {t:'Blender 3D Character Pipeline',y:2026,tag:'Own Build',url:'https://github.com/Omarinho12345/blender-pipeline',d:'Scripted Blender animation and multi-format export pipeline (render script, FBX/OBJ, MP4/WebM renders).',tags:['Blender','Python','3D']}
   ]
  }
 ];
